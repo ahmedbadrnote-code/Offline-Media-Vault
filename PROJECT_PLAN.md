@@ -63,14 +63,14 @@ Status vocabulary:
 - COMPLETE (only with evidence/review)
 
 ### Stage 0 — Requirements and repository setup
-Status: IN PROGRESS
+Status: COMPLETE (repository setup evidence: main + `work/project-foundation`; plan and README committed; no app code merged)
 - [x] Confirm standalone new repository.
 - [x] Confirm photos and videos only.
 - [x] Confirm fully offline operation.
 - [x] Confirm forgotten password means permanent loss of access.
 - [x] Confirm original deletion only after successful encrypted-copy verification.
-- [ ] Establish development branch.
-- [ ] Add this plan to the development branch and keep it updated.
+- [x] Establish development branch (`work/project-foundation`).
+- [x] Add this plan to the development branch and keep it updated.
 
 ### Stage 1 — Filen source and license research
 Status: IN PROGRESS

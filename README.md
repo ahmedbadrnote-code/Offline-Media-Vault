@@ -14,7 +14,7 @@ A standalone Android vault for **photos and videos only**. The goal is fully off
 
 ## Project status
 
-See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the complete staged execution plan, security requirements, acceptance criteria, and current progress.
+See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the complete staged execution plan, security requirements, acceptance criteria, and current progress.\n\nDesign and research documents:\n- [Security architecture draft](SECURITY_DESIGN.md)\n- [Encrypted media container format proposal](FORMAT_SPEC.md)\n- [Filen source and license review](FILEN_RESEARCH.md)
 
 Current development branch: `work/project-foundation`
 

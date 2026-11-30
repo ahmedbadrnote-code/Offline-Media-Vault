@@ -83,13 +83,14 @@ Rules:
 - Flush/sync the temporary file; finalize the authenticated manifest.
 - Read the encrypted file back through the actual decrypt/verify path, checking every chunk tag, manifest, exact byte count, and plaintext digest.
 - Re-check the source identity/availability as far as Android's MediaStore/provider contract permits.
+- Atomically promote the verified encrypted temp file into its final vault location and commit its opaque database record BEFORE attempting source deletion. This makes the verified vault copy durable first.
 - Only then request deletion authorization for the exact source URI(s).
 - On Android 11+ use the MediaStore delete request flow where required. Android documents that createDeleteRequest displays a system consent dialog; Android 12+ offers a special media-management access path that the user may grant. Do not promise silent deletion without the relevant authorization.
-- If deletion is denied, the source remains. The app may keep the verified vault copy and clearly report that the original was not deleted; do not silently retry or claim hiding succeeded.
-- If source deletion is confirmed, atomically rename/move the verified encrypted temp file into its final vault location and commit the database state. If finalization fails, retain at least one verified copy and recover on next launch.
+- If deletion is denied or fails, keep the verified vault copy and the source, and clearly report that the original was not deleted; do not silently retry or claim hiding succeeded.
+- If deletion is confirmed, update the transaction state to SOURCE_DELETE_CONFIRMED/COMMITTED. If the app is interrupted before that update, startup recovery checks the source URI and vault record conservatively; it must never delete a source as an automatic recovery shortcut.
 - Startup recovery reconciles temporary files and persisted transaction states without deleting sources automatically.
 
-Potential refinement before implementation: choose the exact ordering between final vault commit and source deletion so a process death can never leave neither a committed vault item nor the original. The safety invariant is more important than avoiding a temporary duplicate.
+Safety invariant: at every crash boundary, at least one verified copy must remain. A temporary duplicate is acceptable; losing the only good copy is not.
 
 ## 6. Restore/export
 

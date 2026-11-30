@@ -73,22 +73,23 @@ Status: COMPLETE (repository setup evidence: main + `work/project-foundation`; p
 - [x] Add this plan to the development branch and keep it updated.
 
 ### Stage 1 — Filen source and license research
-Status: IN PROGRESS
+Status: COMPLETE (source review and license gate recorded; no Filen code copied)
 - [x] Inspect Filen Rust v3 crypto source.
 - [x] Inspect Filen Rust shared data-crypto helpers.
 - [x] Inspect Filen mobile AES-GCM helper.
-- [ ] Verify exact license for each relevant repository and dependency.
-- [ ] Review password derivation, key hierarchy, metadata protection, and test coverage.
-- [ ] Record reusable design lessons and explicitly excluded cloud-only features.
+- [x] Verify repository and SDK crate license: AGPL-3.0 for both checked repositories and `filen-sdk-rs` crate.
+- [x] Review Argon2id password derivation, key split, AES-GCM metadata/data handling, known-answer tests, and malformed-input tests.
+- [x] Record design lessons and exclude cloud authentication, sync, sharing, and server-dependent features.
+- [x] Record that Filen Rust README labels the project actively developed and partially implemented; it is not adopted as a production vault dependency.
 
 ### Stage 2 — Threat model and security design
-Status: NOT STARTED
-- [ ] Define assets, attackers, trust boundaries, and out-of-scope threats.
-- [ ] Specify password KDF parameters and key hierarchy.
+Status: IN PROGRESS (draft in `SECURITY_DESIGN.md`; design review and exact format remain open)
+- [x] Define initial assets, attackers, trust boundaries, and out-of-scope threats.
+- [x] Draft password KDF and key hierarchy; exact parameters remain unapproved.
 - [ ] Specify authenticated chunked media format and nonce uniqueness.
-- [ ] Specify encrypted metadata and thumbnail handling.
-- [ ] Specify crash-safe writes, import transaction states, and deletion gate.
-- [ ] Specify lock, backup, logs, temporary files, and restore behavior.
+- [x] Draft encrypted metadata and thumbnail handling.
+- [x] Draft crash-safe writes, import transaction states, and deletion gate.
+- [ ] Finalize lock, backup, logs, temporary files, and restore behavior.
 - [ ] Review design before coding.
 
 ### Stage 3 — Android project foundation

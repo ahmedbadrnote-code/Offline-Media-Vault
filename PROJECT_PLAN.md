@@ -86,10 +86,10 @@ Status: COMPLETE (source review and license gate recorded; no Filen code copied)
 Status: IN PROGRESS (draft in `SECURITY_DESIGN.md`; design review and exact format remain open)
 - [x] Define initial assets, attackers, trust boundaries, and out-of-scope threats.
 - [x] Draft password KDF and key hierarchy; exact parameters remain unapproved.
-- [ ] Specify authenticated chunked media format and nonce uniqueness.
+- [x] Draft authenticated chunked media format and nonce uniqueness in `FORMAT_SPEC.md`; exact format remains subject to review and test vectors.
 - [x] Draft encrypted metadata and thumbnail handling.
 - [x] Draft crash-safe writes, import transaction states, and deletion gate.
-- [ ] Finalize lock, backup, logs, temporary files, and restore behavior.
+- [x] Draft lock, backup, logs, temporary files, playback, and restore behavior in `SECURITY_DESIGN.md`; platform/version details still require final review.
 - [ ] Review design before coding.
 
 ### Stage 3 — Android project foundation
